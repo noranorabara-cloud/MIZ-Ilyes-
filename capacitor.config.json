@@ -1,0 +1,14 @@
+{
+  "appId": "com.nightfalleclipse.game",
+  "appName": "NIGHTFALL: ECLIPSE",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#050408",
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  }
+}

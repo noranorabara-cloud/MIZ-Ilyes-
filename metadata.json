@@ -1,0 +1,8 @@
+{
+  "name": "R3.5 NIGHTFALL: ECLIPSE",
+  "description": "A fast-paced 2.5D gothic anime action roguelite featuring three distinct weapon combo systems, precise parrying and dodging, multi-phase bosses, procedural Web Audio combat synthesis, and full keyboard, gamepad, and multi-touch support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

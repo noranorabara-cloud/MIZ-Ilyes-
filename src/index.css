@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Cinzel', 'Cairo', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', 'Cairo', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --ds-obsidian: #070606;
+    --ds-stone: #120f0d;
+    --ds-gold: #c9a66b;
+    --ds-gold-dim: #7d643d;
+    --ds-gold-bright: #ead3a8;
+    --ds-bone: #ebe3d4;
+    --ds-ash: #9e9589;
+    --ds-crimson: #991b1b;
+    --ds-ember: #dc2626;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+    background-color: #060505;
+    color: #ebe3d4;
+    font-family: var(--font-sans);
+    touch-action: none;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+}
+
+[dir='rtl'] .font-display {
+  font-family: 'Cairo', 'Cinzel', sans-serif;
+  letter-spacing: 0 !important;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Dark Souls horizontal selection beam */
+.ds-selection-beam {
+  background: linear-gradient(
+    90deg,
+    rgba(201, 166, 107, 0) 0%,
+    rgba(136, 19, 55, 0.42) 18%,
+    rgba(201, 166, 107, 0.24) 50%,
+    rgba(136, 19, 55, 0.42) 82%,
+    rgba(201, 166, 107, 0) 100%
+  );
+  border-top: 1px solid rgba(201, 166, 107, 0.58);
+  border-bottom: 1px solid rgba(201, 166, 107, 0.58);
+}
+
+.ds-btn-primary {
+  background: linear-gradient(180deg, #6d151b 0%, #3d090d 100%);
+  border: 1px solid rgba(201, 166, 107, 0.65);
+  box-shadow: inset 0 0 0 1px rgba(235, 227, 212, 0.1), 0 8px 24px rgba(0, 0, 0, 0.85);
+}
+
+.ds-btn-primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #881b23 0%, #520c11 100%);
+  border-color: #ead3a8;
+}
+
+.ds-btn-secondary {
+  background: linear-gradient(180deg, #1a1613 0%, #0d0b09 100%);
+  border: 1px solid rgba(201, 166, 107, 0.35);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+.ds-btn-secondary:hover:not(:disabled) {
+  border-color: rgba(201, 166, 107, 0.78);
+  background: linear-gradient(180deg, #241e19 0%, #14100d 100%);
+}
+
+@keyframes rankPop {
+  0% {
+    transform: scale(1.45) rotate(-4deg);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+.animate-rank-pop {
+  animation: rankPop 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes dmcRankSlam {
+  0% {
+    transform: scale(2.15) rotate(-10deg) translateX(18px);
+    opacity: 0;
+    filter: brightness(2.2);
+  }
+  55% {
+    transform: scale(0.92) rotate(2deg) translateX(0);
+    opacity: 1;
+    filter: brightness(1.35);
+  }
+  100% {
+    transform: scale(1) rotate(-3deg) translateX(0);
+    opacity: 1;
+    filter: brightness(1);
+  }
+}
+
+.animate-dmc-rank-slam {
+  animation: dmcRankSlam 340ms cubic-bezier(0.18, 0.9, 0.28, 1.15) forwards;
+}
+
+@keyframes dmcHitPulse {
+  0% {
+    transform: scale(1.22);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-dmc-hit-pulse {
+  animation: dmcHitPulse 150ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes modalReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-modal-reveal {
+  animation: modalReveal 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes dsBannerReveal {
+  0% {
+    opacity: 0;
+    transform: scale(1.12);
+    letter-spacing: 0.42em;
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    letter-spacing: 0.26em;
+  }
+}
+
+.animate-ds-banner {
+  animation: dsBannerReveal 520ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes emberDrift {
+  0% {
+    transform: translateY(18px) translateX(0) scale(0.7);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.75;
+  }
+  80% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateY(-160px) translateX(18px) scale(1.15);
+    opacity: 0;
+  }
+}
+
+.animate-ember-drift {
+  animation: emberDrift 5.5s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ember-drift,
+  .animate-ds-banner,
+  .animate-modal-reveal {
+    animation: none !important;
+  }
+}
